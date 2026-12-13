@@ -196,5 +196,6 @@ on_force_close "detach"
 pane_frames false
 simplified_ui true
 
-// default_shell unset → zellij follows $SHELL (set via chsh)
+// Force zsh for every pane (don't rely on $SHELL — desktop login shell is still fish via chsh)
+default_shell "zsh"
 default_layout "default"

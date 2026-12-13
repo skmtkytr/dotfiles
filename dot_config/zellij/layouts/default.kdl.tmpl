@@ -39,14 +39,14 @@ layout {
                 tab_active_fullscreen   "#[fg=#1e1e2e,bg=#89b4fa,bold,italic] {index}  {name} [] #[fg=#89b4fa,bg=#1e1e2e]"
                 tab_active_sync         "#[fg=#1e1e2e,bg=#89b4fa,bold,italic] {index}  {name} <> #[fg=#89b4fa,bg=#1e1e2e]"
 
-                // --- CPU (macOS: top / Linux: /proc/stat) ---
-                command_cpu_command     "sh -c 'bash $HOME/.config/zellij/scripts/cpu.sh'"
+                // --- CPU (loadavg / core count → instant, no sampling sleep) ---
+                command_cpu_command     "{{ .chezmoi.homeDir }}/.config/zellij/scripts/cpu.sh"
                 command_cpu_format      "#[fg=#a6e3a1] CPU {stdout}"
                 command_cpu_interval    "5"
                 command_cpu_rendermode  "static"
 
                 // --- Memory (macOS: vm_stat / Linux: /proc/meminfo) ---
-                command_mem_command     "sh -c 'bash $HOME/.config/zellij/scripts/mem.sh'"
+                command_mem_command     "{{ .chezmoi.homeDir }}/.config/zellij/scripts/mem.sh"
                 command_mem_format      "#[fg=#f9e2af] MEM {stdout}"
                 command_mem_interval    "5"
                 command_mem_rendermode  "static"
