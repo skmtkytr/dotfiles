@@ -13,6 +13,15 @@ alias ls='eza --icons'
 alias sudo='sudo '                                  # keep aliases after sudo
 command -v pbcopy >/dev/null 2>&1 || alias pbcopy='xclip -selection clipboard'
 
+# --- abbreviations -----------------------------------------------------------
+# `abbr` is provided by the zsh-abbr plugin (loaded via sheldon in .zshrc).
+# On a pre-bootstrap shell (sheldon not installed yet, or a clone failed on the
+# first run) the function is undefined; guard so we don't spew "command not
+# found: abbr" for every line below. The plain aliases above still apply.
+if (( ! $+functions[abbr] )); then
+  return 0
+fi
+
 # --- editor / misc -----------------------------------------------------------
 abbr -S o=open
 abbr -S v=nvim

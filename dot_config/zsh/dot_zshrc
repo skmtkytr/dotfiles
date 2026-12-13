@@ -19,7 +19,20 @@ setopt INTERACTIVE_COMMENTS NO_BEEP EXTENDED_GLOB
 # sheldon drives the full completion load order (see plugins.toml):
 #   fpath → compinit → carapace → fzf → fzf-tab → abbr/autopair → autosuggest
 #   → fast-syntax-highlighting. compinit/carapace/fzf run *inside* this eval.
-(( $+commands[sheldon] )) && eval "$(sheldon source)"
+if (( $+commands[sheldon] )); then
+  # Diagnostic: the first terminal after a reboot sometimes starts before
+  # `sheldon source` can define the abbr plugin, which made aliases.zsh spew
+  # "command not found: abbr". Capture sheldon's stderr; keep the log only when
+  # abbr failed to load (cleared on success), so a recurrence leaves evidence.
+  __sheldon_log="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/sheldon-source.log"
+  eval "$(sheldon source 2> "$__sheldon_log")"
+  if (( $+functions[abbr] )); then
+    : > "$__sheldon_log"
+  else
+    print -r -- "--- abbr undefined after sheldon source (tty $TTY) ---" >> "$__sheldon_log"
+  fi
+  unset __sheldon_log
+fi
 
 # --- completion styling (compinit already ran inside sheldon, above) ----------
 zstyle ':completion:*' menu no                              # fzf-tab replaces the menu
