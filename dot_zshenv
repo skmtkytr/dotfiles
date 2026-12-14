@@ -7,3 +7,8 @@ export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
+
+# zsh picks its .zshenv before ZDOTDIR is set above, so the first shell of a
+# session (no inherited ZDOTDIR) would never read $ZDOTDIR/.zshenv. Chain it
+# here; child shells inherit ZDOTDIR and read it directly, skipping this file.
+[[ -r "$ZDOTDIR/.zshenv" ]] && source "$ZDOTDIR/.zshenv"
