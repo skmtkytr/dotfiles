@@ -24,6 +24,29 @@ brew "luarocks"
 brew "terminal-notifier"
 brew "nkf"
 brew "pstree"
+brew "bash"
+brew "coreutils"
+brew "tree"
+brew "tig"
+brew "telnet"
+brew "fio"
+brew "grpcurl"
+brew "watchman"
+brew "zellij"
+
+# --- Cloud / Network ---
+brew "awscli"
+brew "cloudflared"
+brew "temporal"
+
+# --- Node package managers ---
+brew "pnpm"
+brew "yarn"
+
+# --- Media ---
+brew "ffmpeg"
+brew "imagemagick"
+brew "gallery-dl"
 
 # --- Apps ---
 cask "1password"
@@ -48,6 +71,14 @@ cask "stats"
 cask "tailscale-app"
 cask "visual-studio-code"
 cask "vlc"
+cask "aws-vault-binary"
+cask "bitwarden"
+cask "ngrok"
+cask "sequel-ace"
+cask "tableplus"
+cask "tuxguitar"
+cask "vesktop"
+cask "zed"
 
 # --- Fonts ---
 cask "font-udev-gothic-nf"
