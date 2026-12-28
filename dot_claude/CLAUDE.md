@@ -10,7 +10,7 @@
 
 | Layer | Tool |
 |-------|------|
-| Shell | fish |
+| Shell | zsh |
 | Editor | neovim (LazyVim) |
 | Tool管理 | mise |
 | GitHub CLI | gh |
