@@ -1,0 +1,4 @@
+interface:
+  display_name: "Empirical Research"
+  short_description: "技術選定や改善案を既存の設計原則と目標に照らし、実験で検証する"
+  default_prompt: "$empirical-research この提案を現状と比較し、最小の再現実験で採否を判断してください。"

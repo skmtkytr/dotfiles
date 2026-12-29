@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Principles"
+  short_description: "設計のトレードオフを整理し、プロジェクト固有の判断基準を明文化する"
+  default_prompt: "$design-principles 過去の設計判断から原則の候補を抽出し、判断が分かれる点を教えてください。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Goals"
+  short_description: "プロジェクトと各サブシステムの成功条件を定め、成果を評価する"
+  default_prompt: "$project-goals このプロジェクトの成功条件を整理し、現状を測定できる範囲で評価してください。"
