@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.skmtkytr.shutter.menu</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>{{ lookPath "mise" | html }}</string>
+    <string>exec</string>
+    <string>--</string>
+    <string>shutter</string>
+    <string>menu</string>
+  </array>
+  <key>WorkingDirectory</key><string>{{ .chezmoi.homeDir | html }}</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MISE_AUTO_INSTALL</key><string>false</string>
+    <key>MISE_EXEC_AUTO_INSTALL</key><string>false</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>LimitLoadToSessionType</key><string>Aqua</string>
+  <key>StandardErrorPath</key><string>{{ .chezmoi.homeDir | html }}/Library/Logs/shutter-menu.log</string>
+</dict>
+</plist>

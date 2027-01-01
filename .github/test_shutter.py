@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLIST = "Library/LaunchAgents/com.skmtkytr.shutter.plist"
+MENU = "Library/LaunchAgents/com.skmtkytr.shutter.menu.plist"
 CONFIG = ".config/shutter/config.toml"
 TOOLS = ".config/mise/conf.d/shutter.toml"
 fixture = """
@@ -38,7 +39,7 @@ with tempfile.TemporaryDirectory() as tmp:
                        check=True, env={"PATH": os.environ["PATH"], "HOME": tmp})
 
     apply()
-    assert not any((home / name).exists() for name in [CONFIG, TOOLS, PLIST])
+    assert not any((home / name).exists() for name in [CONFIG, TOOLS, PLIST, MENU])
     host = home / ".config/shutter/host.toml"
     host.parent.mkdir(parents=True, exist_ok=True)
     host.write_text(fixture)
@@ -50,10 +51,17 @@ with tempfile.TemporaryDirectory() as tmp:
     assert config["behavior"] == dict(verify=True, notify=True, auto_eject=True)
     assert (home / CONFIG).stat().st_mode & 0o077 == 0
     tools = tomllib.loads((home / TOOLS).read_text())["tools"]
-    assert tools == {"github:skmtkytr/shutter": "0.1.0", "exiftool": "13.72"}
+    assert tools == {"github:skmtkytr/shutter": "0.2.0", "exiftool": "13.72"}
     job = plistlib.loads((home / PLIST).read_bytes())
     assert job["StartOnMount"] and job["StartInterval"] == 300
     assert job["ProgramArguments"][0].startswith("/")
     assert job["ProgramArguments"][1:] == ["exec", "--", "shutter", "import"]
     assert job["EnvironmentVariables"]["MISE_EXEC_AUTO_INSTALL"] == "false"
     assert job["WorkingDirectory"] == tmp
+
+    menu = plistlib.loads((home / MENU).read_bytes())
+    assert menu["Label"] == "com.skmtkytr.shutter.menu"
+    assert menu["ProgramArguments"] == [*job["ProgramArguments"][:-1], "menu"]
+    assert menu["RunAtLoad"] and menu["LimitLoadToSessionType"] == "Aqua"
+    assert menu["EnvironmentVariables"] == job["EnvironmentVariables"]
+    assert "StartInterval" not in menu and "StartOnMount" not in menu
