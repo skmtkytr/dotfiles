@@ -51,7 +51,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert config["behavior"] == dict(verify=True, notify=True, auto_eject=True)
     assert (home / CONFIG).stat().st_mode & 0o077 == 0
     tools = tomllib.loads((home / TOOLS).read_text())["tools"]
-    assert tools == {"github:skmtkytr/shutter": "0.2.1", "exiftool": "13.72"}
+    assert tools == {"github:skmtkytr/shutter": "0.3.0", "exiftool": "13.72"}
     job = plistlib.loads((home / PLIST).read_bytes())
     assert job["StartOnMount"] and job["StartInterval"] == 300
     assert job["ProgramArguments"][0].startswith("/")
