@@ -1,0 +1,20 @@
+name: Shutter templates
+on:
+  push:
+    paths: ['.github/**', '.chezmoiignore*', 'dot_config/shutter/**', 'dot_config/mise/conf.d/shutter*', 'Library/LaunchAgents/*shutter*']
+  pull_request:
+    paths: ['.github/**', '.chezmoiignore*', 'dot_config/shutter/**', 'dot_config/mise/conf.d/shutter*', 'Library/LaunchAgents/*shutter*']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5
+        with:
+          install: false
+      - run: mise exec chezmoi@2.75.0 python@3.13 -- python .github/test_shutter.py
