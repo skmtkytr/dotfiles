@@ -1,6 +1,6 @@
 {{- $host := include (joinPath .chezmoi.homeDir ".config/shutter/host.toml") | fromToml -}}
 [camera]
-models = ["ILCE-7CM2"]
+models = ["ILCE-7CM2", "Insta360 Luna Ultra"]
 
 [nas]
 url = {{ $host.nas.url | quote }}
