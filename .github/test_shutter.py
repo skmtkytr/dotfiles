@@ -46,7 +46,7 @@ with tempfile.TemporaryDirectory() as tmp:
     apply()
     config = tomllib.loads((home / CONFIG).read_text())
     assert config["nas"] == tomllib.loads(fixture)["nas"]
-    assert config["camera"]["models"] == ["ILCE-7CM2"]
+    assert config["camera"]["models"] == ["ILCE-7CM2", "Insta360 Luna Ultra"]
     assert config["import"] == dict(photos="pictures", videos="clips", date_format="20060102")
     assert config["behavior"] == dict(verify=True, notify=True, auto_eject=True)
     assert (home / CONFIG).stat().st_mode & 0o077 == 0
