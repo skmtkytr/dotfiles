@@ -72,10 +72,3 @@ Brewfile
 {{- if not .features.in_devcontainer }}
 .config/fish/conf.d/ssh-agent-bridge.fish
 {{- end }}
-
-.github
-{{- if or (ne .chezmoi.os "darwin") (not (stat (joinPath .chezmoi.homeDir ".config/shutter/host.toml"))) }}
-.config/shutter
-.config/mise/conf.d/shutter.toml
-Library/LaunchAgents/com.skmtkytr.shutter.plist
-{{- end }}
