@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLIST = "Library/LaunchAgents/com.skmtkytr.shutter.plist"
+UPLOAD = "Library/LaunchAgents/com.skmtkytr.shutter.upload.plist"
 MENU = "Library/LaunchAgents/com.skmtkytr.shutter.menu.plist"
 CONFIG = ".config/shutter/config.toml"
 TOOLS = ".config/mise/conf.d/shutter.toml"
@@ -39,7 +40,7 @@ with tempfile.TemporaryDirectory() as tmp:
                        check=True, env={"PATH": os.environ["PATH"], "HOME": tmp})
 
     apply()
-    assert not any((home / name).exists() for name in [CONFIG, TOOLS, PLIST, MENU])
+    assert not any((home / name).exists() for name in [CONFIG, TOOLS, PLIST, MENU, UPLOAD])
     host = home / ".config/shutter/host.toml"
     host.parent.mkdir(parents=True, exist_ok=True)
     host.write_text(fixture)
@@ -48,7 +49,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert config["nas"] == tomllib.loads(fixture)["nas"]
     assert config["camera"]["models"] == ["ILCE-7CM2", "Insta360 Luna Ultra"]
     assert config["import"] == dict(photos="pictures", videos="clips", date_format="20060102")
-    assert config["behavior"] == dict(verify=True, notify=True, auto_eject=True)
+    assert config["behavior"] == dict(verify=True, auto_eject=True, notify=True, stage=True)
     assert (home / CONFIG).stat().st_mode & 0o077 == 0
     mise = tomllib.loads((home / TOOLS).read_text())
     assert mise == {
@@ -70,3 +71,12 @@ with tempfile.TemporaryDirectory() as tmp:
     assert menu["RunAtLoad"] and menu["LimitLoadToSessionType"] == "Aqua"
     assert menu["EnvironmentVariables"] == job["EnvironmentVariables"]
     assert "StartInterval" not in menu and "StartOnMount" not in menu
+
+    upload = plistlib.loads((home / UPLOAD).read_bytes())
+    assert upload["Label"] == "com.skmtkytr.shutter.upload"
+    assert upload["ProgramArguments"] == [*job["ProgramArguments"][:-1], "upload"]
+    assert upload["WorkingDirectory"] == tmp
+    assert upload["EnvironmentVariables"] == job["EnvironmentVariables"]
+    assert upload["RunAtLoad"] and upload["StartInterval"] == 60
+    assert "KeepAlive" not in upload and "QueueDirectories" not in upload
+    assert upload["StandardErrorPath"] == tmp + "/Library/Logs/shutter-upload.log"
