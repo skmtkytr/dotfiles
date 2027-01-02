@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paseo Orchestrator"
+  short_description: "Paseo の親会話で実装の委任からレビュー、CI、整理までを管理する"
+  default_prompt: "$paseo-orchestrator この Paseo 親セッションで有効化し、実装依頼が確定したら作業を進めてください。"
