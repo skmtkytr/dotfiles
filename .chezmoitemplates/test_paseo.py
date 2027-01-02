@@ -28,6 +28,7 @@ class PaseoTest(unittest.TestCase):
         self.assertTrue(block.startswith(BEGIN) and block.endswith(END))
         self.assertIn("~/.agents/skills/paseo-orchestrator/SKILL.md", block)
         self.assertIn("DUO_WORKER", block)
+        self.assertIn("明示的に有効化された親だけが実装合意後", block)
         for prompt in (None, "", "既存指示  \r\n"):
             original = {"other": [True, None], "daemon": {"permissions": {"allow": False}}}
             if prompt is not None:
