@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+import json
+import sys
+from decimal import Decimal, InvalidOperation
+
+
+BEGIN = "<!-- paseo-host:begin -->"
+END = "<!-- paseo-host:end -->"
+BLOCK = f"""{BEGIN}
+ユーザーまたはローカル設定で明示的に有効化された親だけが ~/.agents/skills/paseo-orchestrator/SKILL.md を参照する。
+相談だけで実装を始めない。親は実装合意後、目的・成功指標・制約を共有し、既存の作業を照合してから必要な作業を自動委任する。PR ごとに監視は一つにする。
+子または DUO_WORKER 設定時は担当工程に限り再委任しない。子の質問・報告は親に集約する。
+依頼・リポジトリごとに操作権限と提出範囲を守る。成果は最新の対象で検証し、実測と推定、費用と経過時間を区別する。条件が違う比較では差を明記する。
+{END}"""
+
+
+def update_prompt(prompt):
+    if not isinstance(prompt, str):
+        raise ValueError
+    if "<!-- paseo-host" not in prompt:
+        return prompt + "\n\n" + BLOCK if prompt else BLOCK
+
+    before, start, rest = prompt.partition(BEGIN)
+    body, stop, after = rest.partition(END)
+    if (not start or not stop or prompt.count("<!-- paseo-host") != 2
+            or (before and not before.endswith("\n"))
+            or not body.startswith(("\n", "\r\n")) or not body.endswith("\n")
+            or (after and not after.startswith(("\n", "\r\n")))):
+        raise ValueError
+    return before + BLOCK + after
+
+
+def unique_object(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError
+    return obj
+
+
+def reject_constant(token):
+    raise ValueError
+
+
+def safe_float(number):
+    value = float(number)
+    if Decimal(str(value)) != number:
+        raise ValueError
+    return value
+
+
+def modify(raw):
+    if not raw:
+        return b""
+    config = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object,
+                        parse_float=Decimal, parse_constant=reject_constant)
+    if not isinstance(config, dict):
+        raise ValueError
+    daemon = config.setdefault("daemon", {})
+    if not isinstance(daemon, dict):
+        raise ValueError
+    old = daemon.get("appendSystemPrompt", "")
+    new = update_prompt(old)
+    if old == new:
+        return raw
+    daemon["appendSystemPrompt"] = new
+    result = json.dumps(config, ensure_ascii=False, default=safe_float, indent=2)
+    return (result + "\n").encode()
+
+
+if __name__ == "__main__":
+    try:
+        sys.stdout.buffer.write(modify(sys.stdin.buffer.read()))
+    except (ValueError, InvalidOperation, RecursionError):
+        sys.exit("Invalid Paseo config or managed prompt markers")
